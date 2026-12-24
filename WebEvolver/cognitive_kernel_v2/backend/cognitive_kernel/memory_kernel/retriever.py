@@ -91,5 +91,8 @@ class KR(object):
 
         extracted_result = []
         for i, tmp_neighbor in enumerate(neighbors):
+            # FAISS pads missing neighbors with -1, a valid Python list index.
+            if tmp_neighbor == -1:
+                continue
             extracted_result.append({"sentence_key": self.sentences[tmp_neighbor], "similarity": str(similarities[i])})
         return extracted_result
